@@ -1,0 +1,11 @@
+# Never commit anything with real secrets or per-machine state.
+# All runtime data lives in ~/.config/openvpn-menubar/ (outside the repo),
+# but guard against accidental copies landing here:
+*.ovpn
+config.sh
+.auth
+*.log
+vpn.log
+
+# macOS cruft
+.DS_Store
