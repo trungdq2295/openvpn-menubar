@@ -107,10 +107,10 @@ sudo visudo -cf "$SUDOERS" >/dev/null && ok "sudoers pinned: $SUDOERS" || die "s
 
 # ---------------------------------------------------------------------------
 say "7/7  SwiftBar plugin"
-PLUGDIR="$(defaults read com.ambar.SwiftBar PluginDirectory 2>/dev/null || true)"
+PLUGDIR="$(defaults read com.ameba.SwiftBar PluginDirectory 2>/dev/null || true)"
 if [ -z "$PLUGDIR" ]; then
   PLUGDIR="$REPO/plugins"
-  defaults write com.ambar.SwiftBar PluginDirectory "$PLUGDIR"
+  defaults write com.ameba.SwiftBar PluginDirectory "$PLUGDIR"
   ok "SwiftBar plugin dir set to $PLUGDIR"
 else
   cp "$REPO/plugins/openvpn-menubar.10s.sh" "$PLUGDIR/"

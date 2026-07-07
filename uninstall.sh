@@ -15,7 +15,7 @@ security delete-generic-password -a "$VPN_USERNAME" -s "${VPN_NAME}-pass" 2>/dev
 security delete-generic-password -a "$VPN_USERNAME" -s "${VPN_NAME}-totp" 2>/dev/null && echo "removed seed" || true
 sudo rm -f "/etc/sudoers.d/openvpn-menubar-$VPN_NAME" && echo "removed sudoers" || true
 
-PLUGDIR="$(defaults read com.ambar.SwiftBar PluginDirectory 2>/dev/null || true)"
+PLUGDIR="$(defaults read com.ameba.SwiftBar PluginDirectory 2>/dev/null || true)"
 [ -n "$PLUGDIR" ] && rm -f "$PLUGDIR/openvpn-menubar.10s.sh" 2>/dev/null || true
 
 echo "Config/profile left at $RTDIR (delete manually if you want: rm -rf $RTDIR)"

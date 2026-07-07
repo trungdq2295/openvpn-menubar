@@ -101,9 +101,9 @@ The command string in the sudoers file **must exactly match** what `vpnctl.sh` r
 ## Step 7 — Wire up the menu bar
 
 ```bash
-PLUGDIR="$(defaults read com.ambar.SwiftBar PluginDirectory 2>/dev/null || true)"
+PLUGDIR="$(defaults read com.ameba.SwiftBar PluginDirectory 2>/dev/null || true)"
 # if empty: point SwiftBar at the repo's plugins/ dir
-defaults write com.ambar.SwiftBar PluginDirectory "<repo>/plugins"
+defaults write com.ameba.SwiftBar PluginDirectory "<repo>/plugins"
 # if already set: copy plugins/openvpn-menubar.10s.sh into $PLUGDIR
 open -a SwiftBar; sleep 1; open "swiftbar://refreshallplugins"
 ```
