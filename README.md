@@ -67,7 +67,22 @@ Only "OTP appended to the password field" is supported (the common OpenVPN Acces
 ~/openvpn-menubar/vpnctl.sh connect
 ~/openvpn-menubar/vpnctl.sh status       # OFF | CONNECTING | CONNECTED | ...
 ~/openvpn-menubar/vpnctl.sh disconnect
+~/openvpn-menubar/vpnctl.sh setpass      # update the Keychain password (hidden input)
 ```
+
+## Updating an expired password
+
+VPN passwords often rotate (e.g. every 6 months). When yours changes, connect
+fails with `AUTH_FAILED` and the menu bar icon turns red with
+**"Auth failed (password expired?)"**. To fix:
+
+- **From the menu bar:** click the icon → **Update password…**. A Terminal window
+  opens and prompts for the new password (hidden, entered twice); then click **Connect**.
+  An **Update password…** item is also always available at the bottom of the menu for
+  proactive rotation.
+- **From the CLI:** `~/openvpn-menubar/vpnctl.sh setpass`
+
+Only the password value changes — no sudoers or profile changes are needed.
 
 Re-import a changed seed:
 ```bash

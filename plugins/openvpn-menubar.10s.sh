@@ -19,8 +19,18 @@ fi
 source "$CONFIG_FILE"
 CTL="${VPNCTL:?config missing VPNCTL}"
 NAME="${VPN_NAME:-VPN}"
+LOG="${OPENVPN_MENUBAR_HOME:-$HOME/.config/openvpn-menubar}/vpn.log"
 
 state="$("$CTL" status 2>/dev/null || echo OFF)"
+
+# If the last connect attempt failed authentication, the password has probably
+# expired (it rotates ~every 6 months). Detect it so we can nudge the user.
+auth_failed=0
+if [ "$state" = "OFF" ] || [ "$state" = "EXITING" ]; then
+  if [ -f "$LOG" ] && tail -n 40 "$LOG" 2>/dev/null | grep -q "AUTH_FAILED"; then
+    auth_failed=1
+  fi
+fi
 
 case "$state" in
   CONNECTED)
@@ -30,9 +40,18 @@ case "$state" in
     echo "Disconnect | bash=$CTL param1=disconnect terminal=false refresh=true"
     ;;
   OFF|EXITING)
-    echo ":lock.open: | sfcolor=#9ca3af"
+    if [ "$auth_failed" = "1" ]; then
+      echo ":lock.trianglebadge.exclamationmark: | sfcolor=#ef4444"
+    else
+      echo ":lock.open: | sfcolor=#9ca3af"
+    fi
     echo "---"
-    echo "$NAME — Off | color=#9ca3af"
+    if [ "$auth_failed" = "1" ]; then
+      echo "$NAME — Auth failed (password expired?) | color=#ef4444"
+      echo "Update password… | bash=$CTL param1=setpass terminal=true refresh=true"
+    else
+      echo "$NAME — Off | color=#9ca3af"
+    fi
     echo "Connect | bash=$CTL param1=connect terminal=false refresh=true"
     ;;
   *)
@@ -44,4 +63,5 @@ case "$state" in
 esac
 
 echo "---"
+echo "Update password… | bash=$CTL param1=setpass terminal=true refresh=true"
 echo "Refresh | refresh=true"

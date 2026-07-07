@@ -124,9 +124,25 @@ Confirm the menu bar icon turns green. If connect fails, read `$RTDIR/vpn.log` �
 |---|---|---|
 | Menu asks for sudo password | sudoers command doesn't match `vpnctl.sh` exactly | regenerate Step 6 to match current args |
 | `AUTH_FAILED` in log | wrong password or OTP, or server wants a separate challenge | re-do Steps 4–5; check `static-challenge` in profile |
+| `AUTH_FAILED` after it worked before | password expired (rotates ~every 6 months) | menu → **Update password…**, or `vpnctl.sh setpass` — see "Rotating the password" below |
 | Status always `OFF` after connect | openvpn died at launch | read `vpn.log`; check profile validity |
 | TOTP code doesn't match app | wrong account imported, or system clock skew | re-import seed; check date/time sync |
 | Icon missing after reboot | SwiftBar not set to launch at login | enable in SwiftBar → Preferences |
+
+## Rotating the password (expires ~every 6 months)
+
+If connect worked before but now fails with `AUTH_FAILED`, the VPN password has
+likely expired. Only the Keychain password value needs updating — sudoers, the
+profile, and the TOTP seed are unchanged.
+
+- **Menu bar:** the icon turns red ("Auth failed (password expired?)") and shows
+  **Update password…**. There's also an always-available **Update password…** item
+  at the bottom of the menu. It runs `vpnctl.sh setpass` in a Terminal so the user
+  types the new password (hidden, twice) — the agent never handles it.
+- **CLI:** `vpnctl.sh setpass` → `security add-generic-password -U -a <USER> -s <VPN_NAME>-pass -w`.
+
+The plugin auto-detects expiry by grepping the last lines of `vpn.log` for
+`AUTH_FAILED` while the tunnel is `OFF`.
 
 ## Reusing across machines
 

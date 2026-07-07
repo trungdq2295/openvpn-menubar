@@ -75,6 +75,21 @@ cmd_connect() {
   echo "connecting"
 }
 
+cmd_setpass() {
+  # Update the VPN password in the Keychain. Used when the password expires
+  # (rotates ~every 6 months) and connect starts failing with AUTH_FAILED.
+  # `security -w` with no value prompts for the new password twice, hidden —
+  # the password is never echoed or passed on the command line.
+  echo "Update VPN password for '$VPN_USERNAME' (Keychain item: $KC_PASS)"
+  echo "Enter the new password when prompted (input hidden)."
+  if security add-generic-password -U -a "$VPN_USERNAME" -s "$KC_PASS" -w; then
+    echo "Password updated. Try Connect again."
+  else
+    echo "ERROR: password not updated."
+    exit 1
+  fi
+}
+
 cmd_disconnect() {
   mgmt "signal SIGTERM" >/dev/null 2>&1 || true
   sleep 1
@@ -89,5 +104,6 @@ case "${1:-status}" in
   connect)    cmd_connect ;;
   disconnect) cmd_disconnect ;;
   status)     cmd_status ;;
-  *) echo "usage: vpnctl.sh {connect|disconnect|status}"; exit 1 ;;
+  setpass)    cmd_setpass ;;
+  *) echo "usage: vpnctl.sh {connect|disconnect|status|setpass}"; exit 1 ;;
 esac
